@@ -7,7 +7,7 @@ Node.js 20 o posterior. El paquete no tiene dependencias de ejecución.
 Instalación pública:
 
 ```sh
-npm install --global https://github.com/GhsHub/pulsarcast-assistants/releases/download/v1.0.1/pulsarcast-cli-1.0.1.tgz
+npm install --global https://github.com/GhsHub/pulsarcast-assistants/releases/download/v1.0.2/pulsarcast-cli-1.0.2.tgz
 pulsarcast login --email tu-correo@example.com --write --history
 pulsarcast status
 ```

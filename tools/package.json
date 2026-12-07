@@ -1,6 +1,6 @@
 {
   "name": "pulsarcast-cli",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "PulsarCast account tools: CLI, stdio MCP bridge and Codex plugin",
   "type": "module",
   "engines": {
