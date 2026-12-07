@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pulsarcast",
+  "version": "1.0.1",
+  "description": "Consulta y organiza tu biblioteca, historial y listas de episodios de PulsarCast.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "PulsarCast",
+        "shortDescription": "Tus podcasts desde Codex",
+        "defaultPrompt": [
+          "Consulta mis episodios pendientes en PulsarCast",
+          "Organiza mis podcasts en listas",
+          "Prepara una lista de episodios para escuchar"
+        ],
+        "websiteURL": "https://pulsarcast.com",
+        "supportURL": "https://pulsarcast.com/support.html",
+        "privacyPolicyURL": "https://pulsarcast.com/privacy.html",
+        "termsOfServiceURL": "https://pulsarcast.com/terms.html",
+        "longDescription": "Consulta tus podcasts, episodios pendientes, historial y estadísticas. Organiza tu biblioteca en listas y prepara listas ordenadas de episodios. Cada usuario conecta su propia cuenta mediante OAuth y decide sus permisos. No controla la reproducción ni el volumen de los dispositivos.",
+        "developerName": "Great Heights Systems S.L.",
+        "category": "Productivity",
+        "capabilities": [
+          "Podcasts",
+          "Library management",
+          "Listening history"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/pulsarcast/SKILL.md"
+    }
+  }
+}
