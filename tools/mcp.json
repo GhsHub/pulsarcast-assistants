@@ -19,7 +19,10 @@
               "library:read",
               "library:write",
               "history:read"
-            ]
+            ],
+            "authorizationUrl": "https://api.pulsarcast.com/automation/oauth/authorize",
+            "tokenUrl": "https://api.pulsarcast.com/automation/oauth/token",
+            "registrationUrl": "https://api.pulsarcast.com/automation/oauth/register"
           }
         }
       }
