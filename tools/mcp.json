@@ -3,7 +3,26 @@
   "mcpServers": {
     "pulsarcast": {
       "type": "streamable-http",
-      "url": "https://api.pulsarcast.com/automation/mcp"
+      "url": "https://api.pulsarcast.com/automation/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "resource": "https://api.pulsarcast.com/automation/mcp",
+            "baseScopes": [
+              "library:read"
+            ],
+            "defaultScopes": [
+              "library:read",
+              "library:write",
+              "history:read"
+            ]
+          }
+        }
+      }
     }
   }
 }
