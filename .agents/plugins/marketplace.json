@@ -1,0 +1,5 @@
+{
+  "name": "pulsarcast",
+  "interface": {"displayName": "PulsarCast"},
+  "plugins": [{"name": "pulsarcast", "source": {"source": "local", "path": "./tools"}, "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}, "category": "Productivity"}]
+}
