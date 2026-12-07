@@ -7,6 +7,8 @@ import crypto from 'node:crypto';
 import readline from 'node:readline';
 import {createInterface} from 'node:readline/promises';
 
+const CLI_VERSION=JSON.parse(await fs.readFile(new URL('../package.json',import.meta.url),'utf8')).version;
+
 const DEFAULT_API='https://api.pulsarcast.com';
 const base=(process.env.PULSARCAST_API_URL || DEFAULT_API).replace(/\/$/,'');
 const api=new URL(base);
@@ -123,8 +125,8 @@ const aliases={
   'connections list':'list_connections','connections revoke':'revoke_connection'};
 async function main(args) {
   const command=args.shift();
-  if(!command || ['help','--help','-h'].includes(command)) {process.stdout.write(`PulsarCast CLI 1.0.0\n\nlogin --email ADDRESS [--write] [--history] [--request-code]\nlogin --code-stdin       Complete a pending login; reads six digits from stdin\nstatus | logout | tools | mcp\ncall TOOL --arguments JSON\n${Object.keys(aliases).join(' | ')}\n\nTool flags use --snake-case (hyphens also accepted). Arrays use JSON.\nWrites generate a request_id unless supplied; reuse it and the same arguments on retry.\nAPI: ${base}\n`);return;}
-  if(['version','--version','-v'].includes(command)){process.stdout.write('1.0.0\n');return;}
+  if(!command || ['help','--help','-h'].includes(command)) {process.stdout.write(`PulsarCast CLI ${CLI_VERSION}\n\nlogin --email ADDRESS [--write] [--history] [--request-code]\nlogin --code-stdin       Complete a pending login; reads six digits from stdin\nstatus | logout | tools | mcp\ncall TOOL --arguments JSON\n${Object.keys(aliases).join(' | ')}\n\nTool flags use --snake-case (hyphens also accepted). Arrays use JSON.\nWrites generate a request_id unless supplied; reuse it and the same arguments on retry.\nAPI: ${base}\n`);return;}
+  if(['version','--version','-v'].includes(command)){process.stdout.write(CLI_VERSION+'\n');return;}
   if(command==='mcp'){await bridge();return;}
   if(command==='login'){await login(flags(args));return;}
   if(command==='status'){out(await request('/automation/v1/call/get_profile',{body:{}}));return;}
